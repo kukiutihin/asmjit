@@ -7,6 +7,7 @@
 #define ASMJIT_RV_H_INCLUDED
 
 #include <asmjit/riscv/rv_operand.h>
+#include <asmjit/riscv/rv_globals.h>
 
 #endif // ASMJIT_RV_H_INCLUDED
 
