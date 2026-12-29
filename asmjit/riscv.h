@@ -1,0 +1,10 @@
+// This file is part of AsmJit project <https://asmjit.com>
+//
+// See <asmjit/core.h> or LICENSE.md for license and copyright information
+// SPDX-License-Identifier: Zlib
+
+#ifndef ASMJIT_RV_H_INCLUDED
+#define ASMJIT_RV_H_INCLUDED
+
+#endif // ASMJIT_RV_H_INCLUDED
+

@@ -1,6 +1,5 @@
 # AsmJit
 # ======
-
 # AsmJit library provides a single alias that can use used to consume it as a dependency:
 #
 #   `asmjit::asmjit`
@@ -71,6 +70,7 @@ option(ASMJIT_NO_ABI_NAMESPACE "Disable the use of inline ABI namespace {asmjit:
 option(ASMJIT_NO_SHM_OPEN      "Disable the use of shm_open() (some platforms have better options)" OFF)
 option(ASMJIT_NO_X86           "Disable X86/X64 backend" OFF)
 option(ASMJIT_NO_AARCH64       "Disable AArch64 backend" OFF)
+option(ASMJIT_NO_RISCV         "Disable RV32/64 backend" OFF)
 option(ASMJIT_NO_FOREIGN       "Disable all foreign backends (enables only a backend that matches the target)" OFF)
 option(ASMJIT_NO_JIT           "Disable VirtMem, JitAllocator, and JitRuntime at build time" OFF)
 option(ASMJIT_NO_TEXT          "Disable textual representation of instructions, enums, cpu features, ..." OFF)
@@ -356,7 +356,7 @@ include(GNUInstallDirs)
 # Detects target architecture - since the code doesn't run it works also for cross-compilation.
 function(asmjit_detect_target_arch out)
   set(${out} "unknown" PARENT_SCOPE)
-  foreach(target_arch "X86_64" "AARCH64" "X86" "AARCH32")
+  foreach(target_arch "X86_64" "AARCH64" "RISCV64" "X86" "AARCH32" "RISCV32")
     check_cxx_source_compiles("
       #if defined(_M_X64) || defined(__x86_64__)
         static int target_arch_is_X86_64() { return 1; }
@@ -366,6 +366,11 @@ function(asmjit_detect_target_arch out)
         static int target_arch_is_AARCH64() { return 1; }
       #elif defined(_M_ARM) || defined(_M_ARMT) || defined(__arm__) || defined(__thumb__) || defined(__thumb2__)
         static int target_arch_is_AARCH32() { return 1; }
+      #elif defined(__riscv)
+        #if __riscv_xlen == 64
+          static int target_arch_is_RISCV64() { return 1; }
+        #elif __riscv_xlen == 32
+          static int target_arch_is_RISCV32() { return 1; }
       #endif
       int main(void) { return target_arch_is_${target_arch}(); }" "${out}_${target_arch}")
     if (${${out}_${target_arch}})
@@ -570,6 +575,7 @@ endif()
 
 foreach(build_option ASMJIT_NO_X86
                      ASMJIT_NO_AARCH64
+                     ASMJIT_NO_RISCV
                      ASMJIT_NO_FOREIGN
                      ASMJIT_NO_ABI_NAMESPACE
                      ASMJIT_NO_JIT
