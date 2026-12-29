@@ -6,5 +6,7 @@
 #ifndef ASMJIT_RV_H_INCLUDED
 #define ASMJIT_RV_H_INCLUDED
 
+#include <asmjit/riscv/rv_operand.h>
+
 #endif // ASMJIT_RV_H_INCLUDED
 
