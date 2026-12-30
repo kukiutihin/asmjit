@@ -86,6 +86,44 @@ Assembler::Assembler(CodeHolder* code) noexcept : BaseAssembler() {
 
 Assembler::~Assembler() noexcept {}
 
+// rv::Assembler - Align
+// =====================
+
+Error Assembler::align(AlignMode align_mode, uint32_t alignment) {
+  if (ASMJIT_UNLIKELY(!_code)) {
+    return report_error(make_error(Error::kNotInitialized));
+  }
+
+  if (ASMJIT_UNLIKELY(alignment == 0 || (alignment & (alignment - 1)) != 0 || alignment > Globals::kMaxAlignment)) {
+    return report_error(make_error(Error::kInvalidArgument));
+  }
+
+  size_t offset = this->offset();
+  size_t diff = ((offset + alignment - 1) & ~size_t(alignment - 1)) - offset;
+  if (diff == 0) {
+    return Error::kOk;
+  }
+
+  CodeWriter writer(this);
+  ASMJIT_PROPAGATE(writer.ensure_space(this, diff));
+
+  if (align_mode == AlignMode::kCode) {
+    // Emit RISC-V NOPs (addi x0, x0, 0 = 0x00000013) while 4-byte chunks remain.
+    while (diff >= 4) {
+      writer.emit32u_le(0x00000013u);
+      diff -= 4;
+    }
+  }
+
+  // Pad remaining bytes (or all bytes for kData / kZero) with zeros.
+  if (diff > 0) {
+    writer.emit_zeros(diff);
+  }
+
+  writer.done(this);
+  return Error::kOk;
+}
+
 // rv::Assembler - Emit
 // =====================
 
