@@ -8,7 +8,6 @@
 
 #include <asmjit/core/emitter.h>
 #include <asmjit/core/globals.h>
-// #include <asmjit/riscv/rv_inst_db.h>
 #include <asmjit/riscv/rv_operand.h>
 
 ASMJIT_BEGIN_SUB_NAMESPACE(rv)

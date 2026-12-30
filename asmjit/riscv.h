@@ -9,6 +9,7 @@
 #include <asmjit/riscv/rv_operand.h>
 #include <asmjit/riscv/rv_globals.h>
 #include <asmjit/riscv/rv_emitter.h>
+#include <asmjit/riscv/rv_assembler.h>
 
 #endif // ASMJIT_RV_H_INCLUDED
 
