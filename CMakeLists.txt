@@ -342,6 +342,16 @@ asmjit_define_sources(ASMJIT_SRC
   asmjit/ujit/uni_op.h
   asmjit/ujit/vec_const_table.cpp
   asmjit/ujit/vec_const_table.h
+
+  asmjit/riscv.h
+  asmjit/riscv/rv_assembler.cpp
+  asmjit/riscv/rv_assembler.h
+  asmjit/riscv/rv_emitter.h
+  asmjit/riscv/rv_globals.h
+  asmjit/riscv/rv_inst_db.cpp
+  asmjit/riscv/rv_inst_db.h
+  asmjit/riscv/rv_inst_db_p.h
+  asmjit/riscv/rv_operand.h
 )
 
 set(ASMJIT_SRC ${ASMJIT_AXL_SRC} asmjit/host.h ${ASMJIT_SRC})
